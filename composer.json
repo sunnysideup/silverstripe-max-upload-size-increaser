@@ -13,7 +13,8 @@
         "assets"
     ],
     "require": {
-        "silverstripe/framework": "^6.0"
+        "silverstripe/framework": "^6.0",
+        "silverstripe/asset-admin": "^3.0"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
