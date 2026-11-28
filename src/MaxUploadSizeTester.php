@@ -6,30 +6,35 @@ use SilverStripe\AssetAdmin\Controller\AssetAdmin;
 use SilverStripe\Assets\File;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\BuildTask;
+use SilverStripe\PolyExecution\PolyOutput;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
 
 class MaxUploadSizeTester extends BuildTask
 {
-    protected $title = 'Check Max File Upload Size';
+    protected static string $commandName = 'max-upload-size-tester';
 
-    protected $description = 'Test all the settings required for large uploads.';
+    protected string $title = 'Check Max File Upload Size';
 
-    private static $segment = 'max-upload-size-tester';
+    protected static string $description = 'Test all the settings required for large uploads.';
 
-    public function run($request)
+    protected function execute(InputInterface $input, PolyOutput $output): int
     {
-        echo '<h1>php.ini file in use:</h1>';
-        echo php_ini_loaded_file();
+        $output->writeForHtml('<h1>php.ini file in use:</h1>');
+        $output->writeln((string) php_ini_loaded_file());
 
-        echo '<h1>php.ini - upload_max_filesize:</h1>';
-        echo $this->phpFileSizeFormatted(ini_get('upload_max_filesize'));
+        $output->writeForHtml('<h1>php.ini - upload_max_filesize:</h1>');
+        $output->writeln($this->phpFileSizeFormatted(ini_get('upload_max_filesize')));
 
-        echo '<h1>php.ini - post_max_size</h1>';
-        echo $this->phpFileSizeFormatted(ini_get('post_max_size'));
+        $output->writeForHtml('<h1>php.ini - post_max_size</h1>');
+        $output->writeln($this->phpFileSizeFormatted(ini_get('post_max_size')));
 
-        echo '<h1>Assets Settings (' . AssetAdmin::class . '::max_upload_size):</h1>';
-        echo $this->phpFileSizeFormatted(Config::inst()->get(AssetAdmin::class, 'max_upload_size'));
+        $output->writeForHtml('<h1>Assets Settings (' . AssetAdmin::class . '::max_upload_size):</h1>');
+        $output->writeln($this->phpFileSizeFormatted(Config::inst()->get(AssetAdmin::class, 'max_upload_size')));
 
-        echo '<h1>Also see .htaccess file in this module</h1>';
+        $output->writeForHtml('<h1>Also see .htaccess file in this module</h1>');
+
+        return Command::SUCCESS;
     }
 
     protected function phpFileSizeFormatted($mixed): string
