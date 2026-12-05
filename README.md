@@ -8,13 +8,9 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/max-upload-size-increaser/d/monthly)](https://packagist.org/packages/sunnysideup/max-upload-size-increaser)
 
 
-## Documentation
+## TL;DR
 
-
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/max-upload-size-increaser/classes.xhtml)
+Visit to check out your situation here `vendor/bin/sake tasks:max-upload-size-tester` then adjust as you see fit. 
 
 
 ## Requirements
